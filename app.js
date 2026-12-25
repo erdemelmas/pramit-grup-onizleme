@@ -82,20 +82,6 @@ document.addEventListener('keydown',e => {
 })
 mobileView.addEventListener('change',dismiss)
 window.addEventListener('pageshow',dismiss)
-if (one('.masthead')) {
-  const header = one('header')
-  // Ignore small trackpad rebounds when returning to the top.
-  let atStart = scrollY <= 4
-  function syncHeader() {
-    if (scrollY <= 4) atStart = true
-    else if (scrollY >= 28) atStart = false
-    document.body.classList.toggle('at-start', atStart)
-    header.classList.toggle('floating', atStart)
-  }
-  syncHeader()
-  window.addEventListener('pageshow',syncHeader)
-  window.addEventListener('scroll',syncHeader,{passive:true})
-}
 const dialog = one('dialog')
 if (dialog) {
   const photos = all('.zoom img')
