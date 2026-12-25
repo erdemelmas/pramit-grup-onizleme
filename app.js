@@ -82,10 +82,7 @@ document.addEventListener('keydown',e => {
 })
 mobileView.addEventListener('change',dismiss)
 window.addEventListener('pageshow',dismiss)
-const slides = all('.slide')
-if (slides.length) {
-  const previews = all('.previews button')
-  previews.forEach((button,i) => button.onclick = () => move(i-current))
+if (one('.masthead')) {
   const header = one('header')
   // Ignore small trackpad rebounds when returning to the top.
   let atStart = scrollY <= 4
@@ -98,66 +95,6 @@ if (slides.length) {
   syncHeader()
   window.addEventListener('pageshow',syncHeader)
   window.addEventListener('scroll',syncHeader,{passive:true})
-  document.addEventListener('keydown',e => {
-    if (scrollY > 120 || one('nav.open') || e.target.closest('header')) return
-    if (e.key === 'ArrowRight') move(1)
-    if (e.key === 'ArrowLeft') move(-1)
-  })
-  const hero = one('.hero')
-  const playback = one('.playback')
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
-  let paused = reducedMotion.matches
-  let visible = true
-  let current = 0
-  slides.forEach((slide,i) => slide.inert = i !== current)
-  let timer
-  function schedule() {
-    clearTimeout(timer)
-    if (paused || !visible || document.hidden || one('nav.open') || one('.drop.open')) return
-    timer = setTimeout(() => move(1), 5000)
-  }
-  function setPaused(value) {
-    paused = value
-    const label = paused ? 'Otomatik geçişi başlat' : 'Otomatik geçişi duraklat'
-    playback.title = label
-    playback.setAttribute('aria-label',label)
-    playback.classList.toggle('paused',paused)
-    hero.setAttribute('aria-live',paused ? 'polite' : 'off')
-    schedule()
-  }
-  playback.onclick = () => setPaused(!paused)
-  hero.addEventListener('focusin',e => {
-    if (e.target !== playback && e.target.matches(':focus-visible')) setPaused(true)
-  })
-  reducedMotion.addEventListener('change',() => setPaused(reducedMotion.matches))
-  document.addEventListener('visibilitychange',schedule)
-  new MutationObserver(schedule).observe(one('nav'),{attributes:true,subtree:true,attributeFilter:['class']})
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting
-    schedule()
-  },{threshold:0.25}).observe(hero)
-  function move(step) {
-    if (!step) return
-    slides[current].inert = true
-    slides[current].classList.remove('active')
-    current = (current + step + slides.length) % slides.length
-    slides[current].inert = false
-    slides[current].classList.add('active')
-    previews.forEach((button,i) => button.setAttribute('aria-pressed',String(i===current)))
-    one('.catalog').hidden = current !== 0
-    schedule()
-  }
-  let start
-  hero.ontouchstart = e => start = e.touches[0]
-  hero.ontouchend = e => {
-    if (!start) return
-    const end = e.changedTouches[0]
-    const distance = start.clientX - end.clientX
-    if (Math.abs(distance)>60 && Math.abs(distance)>Math.abs(start.clientY-end.clientY)) move(Math.sign(distance))
-    start = null
-  }
-  setPaused(paused)
-
 }
 const dialog = one('dialog')
 if (dialog) {
@@ -241,27 +178,6 @@ if (form) {
     }
   }
 }
-// Animate the visible digits while keeping the final value available to screen readers.
-function animateNumber(label) {
-  const original = label.textContent
-  const target = Number(original.replace(/[^0-9]/g,''))
-  const suffix = original.endsWith('+') ? '+' : ''
-  const digits = document.createElement('span')
-  digits.setAttribute('aria-hidden','true')
-  label.setAttribute('aria-label',original)
-  label.replaceChildren(digits)
-  const formatter = new Intl.NumberFormat('tr-TR')
-  const start = performance.now()
-  function frame(now) {
-    const progress = Math.min(1,Math.max(0,(now-start)/1200))
-    const value = Math.round(target*(1-(1-progress)**3))
-    digits.textContent = formatter.format(value)+suffix
-    if (progress < 1) requestAnimationFrame(frame)
-    else label.textContent = original
-  }
-  requestAnimationFrame(frame)
-}
-
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const entrances = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -269,10 +185,10 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       const element = entry.target
       entrances.unobserve(element)
       element.classList.add('arrived')
-      if (element.matches('.stats div')) animateNumber(element.querySelector('b'))
+
     }
   })
-  all('.heading,.row,.tabs,.card,.stats div,.about>*,.company,.zoom,.split>aside,main>h2,footer>div').forEach(element => {
+  all('.heading,.row,.tabs,.card,.about>*,.company,.zoom,.split>aside,main>h2,footer>div').forEach(element => {
     entrances.observe(element)
   })
 }

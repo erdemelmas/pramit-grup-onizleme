@@ -831,3 +831,67 @@ dialog[open] button:focus-visible{outline:2px solid white;outline-offset:2px}
 .showcase .about figure{overflow:hidden;border-radius:8px}
 .showcase .about figure img{object-position:50% 48%}
 .inner .tabs a,.portfolioFilters button{font-weight:700}
+
+/* Static corporate opening */
+.showcase .masthead{
+ margin:calc(-38px - var(--nav-height)) calc(-1 * var(--pad)) 0;
+ display:grid;grid-template-rows:1fr auto;position:relative;isolation:isolate;overflow:hidden;
+ min-height:clamp(665px,94svh,1200px);padding:calc(38px + var(--nav-height)) var(--pad) 0;
+ color:#fff;background:#0d2031
+}
+.masthead>img,.masthead:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2}
+.masthead:before{content:'';z-index:-1;background:linear-gradient(90deg,#061422dc,#08192ba6 33%,#0b223218 79%),linear-gradient(180deg,#051729bc 0%,#051729a3 calc(38px + var(--nav-height)),transparent 38%,transparent 54%,#061526d9 84%,#061526fc)}
+.brandLead{align-self:center;padding:clamp(54px,7svh,125px) 0;max-width:100%}
+.brandLead small{font-size:clamp(11px,.82vw,18px);color:white;letter-spacing:.19em;font-weight:700}
+.brandLead small:before{background:#f1243d;width:38px}
+.brandLead h1{font-size:clamp(70px,min(7.6vw,12svh),166px);font-weight:600;line-height:1.12;letter-spacing:-.053em;margin:.15em 0 .21em}
+.brandLead p{font-size:clamp(18px,1.45vw,32px);color:#f1f4f8;line-height:1.55;text-wrap:balance;max-width:23em;font-weight:500}
+.brandLinks{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(22px,2.4vw,58px);margin-top:32px}
+.brandLinks .profileLink{min-height:46px;font-size:clamp(14px,1vw,24px);font-weight:700;position:relative}
+.brandLinks .profileLink:after,.buildingLink:after{content:'';position:absolute;bottom:5px;left:0;right:0;height:1px;background:currentColor;opacity:.6}
+.brandLinks .profileLink:hover,.buildingLink:hover{color:white}
+.brandLinks .profileLink:hover svg,.buildingLink:hover svg{transform:translate(2px,-2px)}
+.brandLinks a:focus-visible,.buildingLink:focus-visible{outline:2px solid white;outline-offset:5px}
+.buildingLink{position:absolute;right:var(--pad);bottom:calc(100% + 24px);font-size:clamp(13px,.95vw,20px);font-weight:600;min-height:40px;gap:18px;text-shadow:0 1px 6px #0007}
+.buildingLink svg{width:18px;height:18px}
+.mastheadFoot{position:relative;border-top:1px solid #ffffff54}
+.showcase .masthead .stats{margin:0;padding:clamp(24px,3.3svh,54px) 0;background:transparent;border:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.showcase .masthead .stats div{color:#e3e8ee;font-weight:500;font-size:clamp(13px,1vw,23px);padding:0 0 0 3vw}
+.showcase .masthead .stats div:before{background:#ffffff45;display:block;top:8%;height:84%}
+.showcase .masthead .stats div:first-child{padding-left:0}
+.showcase .masthead .stats div:first-child:before{display:none}
+.showcase .masthead .stats b{font-size:clamp(32px,min(3vw,5.6svh),74px);font-weight:600;letter-spacing:-.038em;color:white;line-height:1.18;margin-bottom:6px}
+.showcase main>.row{margin-top:clamp(50px,5vw,115px)}
+@media(max-width:980px){
+ .brandLead h1{font-size:clamp(60px,9.2vw,90px)}
+ .brandLead p{max-width:22em}
+ .showcase .masthead .stats div{font-size:12px;padding-left:2.2vw}
+ .showcase .masthead .stats b{font-size:clamp(28px,4vw,38px)}
+ .buildingLink{bottom:calc(100% + 14px)}
+}
+@media(max-width:700px){
+ .showcase .masthead{min-height:max(100svh,660px)}
+ .masthead>img{object-position:46% 50%}
+ .masthead:before{background:linear-gradient(180deg,#071829bf,#0718298c 16%,#081a2b24 30%,#071a2bc0 51%,#071828eb 74%,#061525 100%),linear-gradient(90deg,#06162c70,transparent)}
+ .brandLead{padding:clamp(96px,18svh,220px) 0 22px;align-self:end}
+ .brandLead small{font-size:10px;gap:11px}
+ .brandLead small:before{width:26px}
+ .brandLead h1{font-size:clamp(40px,12.3vw,75px);margin:12px 0 14px}
+ .brandLead p{font-size:clamp(15px,4.15vw,19px);line-height:1.5;max-width:22em}
+ .brandLinks{margin-top:22px;gap:18px}
+ .brandLinks .profileLink{font-size:13px;gap:6px}
+ .brandLinks .profileLink svg{width:16px}
+ .buildingLink{position:relative;bottom:auto;right:auto;display:inline-flex;font-size:12px;min-height:44px;color:#cdd6df;gap:8px;margin-bottom:8px}
+ .buildingLink:after{display:none}
+ .buildingLink svg{width:15px}
+ .showcase .masthead .stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 0 24px;row-gap:18px}
+ .showcase .masthead .stats div{font-size:12px;padding-left:6vw}
+ .showcase .masthead .stats b{font-size:clamp(24px,6.5vw,34px);margin-bottom:2px}
+ .showcase .masthead .stats div:nth-child(odd){padding-left:0}
+ .showcase .masthead .stats div:nth-child(odd):before{display:none}
+}
+@media(max-width:360px){.brandLinks{gap:12px}.brandLinks .profileLink{font-size:12px}.brandLinks .btn{gap:6px;padding-inline:13px 5px}}
+@media(max-height:550px) and (min-width:701px){
+ .showcase .masthead{min-height:520px}
+ .brandLead{padding:38px 0 72px}.brandLead h1{font-size:52px}.brandLead p{font-size:16px}.brandLinks{margin-top:18px}
+}
