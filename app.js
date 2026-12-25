@@ -199,7 +199,7 @@ if (form) {
     const body = all('form label').map(label => label.textContent+': '+label.control.value).join('\n')
     draft.href = 'mailto:info@pramitgrup.com?subject=Pramit%20Grup&body='+encodeURIComponent(body)
   }
-  const messages = new Map([
+  const messages = new Map([["asil-konaklari", "Merhaba, Asil Konakları hakkında bilgi almak istiyorum."],["tuzla-pearl", "Merhaba, Tuzla Pearl hakkında bilgi almak istiyorum."],["ceylani-villalari", "Merhaba, Ceylani Villaları hakkında bilgi almak istiyorum."],["kayi-boyu-is-merkezi", "Merhaba, Kayı Boyu İş Merkezi hakkında bilgi almak istiyorum."],["meltem-sitesi", "Merhaba, Meltem Sitesi hakkında bilgi almak istiyorum."],["kayi-boyu-evleri", "Merhaba, Kayı Boyu Konakları hakkında bilgi almak istiyorum."],["oguz-evler", "Merhaba, Oğuz Evler hakkında bilgi almak istiyorum."],
     ['referanslarimiz','Merhaba, referanslarınız hakkında bilgi almak istiyorum.'],
     ['kentsel-donusum','Merhaba, binamın kentsel dönüşüm süreci hakkında bilgi almak istiyorum.']
   ])
@@ -282,8 +282,10 @@ const filters = all('.portfolioFilters button')
 const portfolio = all('.collection .estate')
 function filterPortfolio(index) {
   filters.forEach((button, i) => button.setAttribute('aria-pressed',String(i === index)))
-  portfolio.forEach((card,i) => {
-    card.hidden = index === 0 ? ![0,3,4].includes(i) : index === 1 ? i >= 3 : i < 3
+  const status = ['featured','ongoing','complete'][index]
+  one('.collection').dataset.filter = status
+  portfolio.forEach(card => {
+    card.hidden = status === 'featured' ? !card.dataset.featured : card.dataset.status !== status
   })
 }
 if (filters.length) {

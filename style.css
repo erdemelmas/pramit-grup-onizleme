@@ -531,15 +531,15 @@ html:has(dialog[open]){overflow:hidden}
 .collection .estate h3{font-size:clamp(18px,1.65vw,44px);line-height:1.25}
 .collection .estate span{font-size:clamp(12px,.92vw,24px)}
 .collection .estate:after{background:linear-gradient(0deg,#061322f0,transparent 63%)}
-.collection:has(.estate:nth-child(7):not([hidden])){grid-template-columns:repeat(2,minmax(0,1fr))}
-.collection:has(.estate:nth-child(7):not([hidden])) .estate{aspect-ratio:1.7}
+.collection[data-filter=complete]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.collection[data-filter=complete] .estate{aspect-ratio:1.7}
 .renew{margin:0;padding:clamp(24px,3vw,54px) 0 0;border-top:1px solid var(--line);align-items:center;flex-wrap:wrap}
 .renew h2{font-size:clamp(28px,2.5vw,58px);margin:0 0 8px}
 .renew p{color:var(--muted)}
 .backtop{position:fixed;right:clamp(12px,1.7vw,38px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:4;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:white;background:var(--red);box-shadow:0 4px 16px #0003;border:1px solid #ffffff55}
 .backtop:hover{color:white;background:#af0c22;transform:translateY(-3px)}
 @media(max-width:980px){.collection .estate{aspect-ratio:.82}.collection .estate svg{width:32px;height:32px;padding:6px}.collection .estate h3{gap:5px}.collection .estate span{font-size:11px}}
-@media(max-width:730px){.collection,.collection:has(.estate:nth-child(7):not([hidden])){grid-template-columns:1fr}.collection .estate,.collection:has(.estate:nth-child(7):not([hidden])) .estate{aspect-ratio:1.53}.collection .estate h3{font-size:21px}.renew{gap:16px}.backtop{width:42px;height:42px}footer>small{padding-right:46px}}
+@media(max-width:730px){.collection,.collection[data-filter=complete]{grid-template-columns:1fr}.collection .estate,.collection[data-filter=complete] .estate{aspect-ratio:1.53}.collection .estate h3{font-size:21px}.renew{gap:16px}.backtop{width:42px;height:42px}footer>small{padding-right:46px}}
 
 .pictured:after{background:linear-gradient(90deg,#081928f5,#0b1a2cc9 42%,#07182942)}
 
@@ -770,3 +770,64 @@ dialog[open] button:focus-visible{outline:2px solid white;outline-offset:2px}
 #mesaj{scroll-margin-top:14px}
 @media(max-width:980px){.inner .withReach{grid-template-columns:1fr;gap:26px}.inner .withReach aside.reach{position:relative}}
 @media(max-width:400px){.inner .reach{padding:20px}.inner .reach .channels a{font-size:12px;gap:5px}.channels{gap:7px}}
+
+/* Project portfolio */
+.showcase .intro h1{font-weight:600;letter-spacing:-.043em;font-size:clamp(60px,min(6.9vw,11svh),135px)}
+.showcase .intro p{font-size:clamp(17px,1.28vw,26px);line-height:1.55;max-width:32em}
+.showcase .intro small em{font-weight:700;letter-spacing:.125em}
+.showcase .intro small em:before{width:28px;height:2px}
+.showcase .stats{background:var(--bg);border-bottom:1px solid var(--line);padding-block:clamp(30px,3.3vw,68px)}
+.showcase .stats div:before{height:100%;top:0;background:var(--line);width:1px}
+.showcase .stats div:first-child:before{display:none}
+.showcase .stats div:first-child{padding-left:0}
+.showcase .stats b{font-size:clamp(32px,3.15vw,62px);letter-spacing:-.04em}
+.showcase .about article h2{font-size:clamp(32px,3.4vw,72px);max-width:14em}
+.showcase .about article p{font-size:clamp(16px,1.13vw,23px);line-height:1.75}
+.collection .estate .projectState{position:absolute;left:18px;top:18px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;background:#101e2cd9;border-radius:5px;padding:7px 12px}
+.projectState:before{content:'';width:6px;height:6px;border-radius:50%;background:white}
+[data-status=ongoing] .projectState:before{background:#ff4057}
+.collection[data-filter=ongoing]{grid-template-columns:1fr}
+.collection[data-filter=ongoing] .estate,.singleProject .card .frame{aspect-ratio:3.45}
+.collection[data-filter=ongoing] .estate img,.singleProject .card .frame img{width:100%;height:100%;object-position:center 47%}
+.inner .singleProject{grid-template-columns:1fr}
+.inner .singleProject h3{font-size:clamp(26px,2.3vw,52px)}
+.showcase .slide.blueprint:after{background:linear-gradient(90deg,#051422ba,transparent 70%),linear-gradient(0deg,#071422b5,transparent 42%)}
+.blueprint>img,.blueprint .frame img,.blueprint img{background:#102336}
+.showcase .slide.blueprint h1{max-width:10em}
+.detail .cover.blueprint{min-height:clamp(320px,47svh,680px)}
+.detail .cover.blueprint:after{background:linear-gradient(90deg,#061627b0,transparent)}
+.detail .cover.blueprint+dl div{flex:auto}
+.detail .cover.blueprint~.story article h2{font-size:clamp(28px,3vw,62px)}
+.detail .cover.blueprint~.story aside a:not(.btn){display:flex;gap:12px;align-items:center}
+@media(max-width:980px){
+ .collection[data-filter=ongoing] .estate,.singleProject .card .frame{aspect-ratio:2}
+ .showcase .intro h1{font-size:clamp(48px,8.7vw,82px)}
+ .showcase .intro p{font-size:17px}
+ .showcase .stats div:nth-child(odd){padding-left:0}
+ .showcase .stats div:nth-child(odd):before{display:none}
+}
+@media(max-width:730px){
+ .collection[data-filter=ongoing] .estate,.singleProject .card .frame{aspect-ratio:1.45}
+ .collection .estate .projectState{font-size:11px;left:14px;top:14px}
+ .showcase .intro h1{font-size:clamp(36px,10.4vw,70px);max-width:100%}
+ .showcase .intro p{font-size:15px}
+ .showcase .intro small em{letter-spacing:.06em}
+ .showcase .intro small em:before{width:18px}
+ .showcase .slide.blueprint:after{background:linear-gradient(0deg,#061322df,#07142186 62%,transparent)}
+ .detail .cover.blueprint+dl{grid-template-columns:1fr}
+}
+@media(max-height:540px) and (orientation:landscape){.showcase .intro h1{font-size:clamp(34px,5vw,56px)}.showcase .intro p{font-size:14px}}
+
+@media(max-width:750px){
+ .blueprint img,.showcase .slide.blueprint>img{object-position:69% center}
+ .showcase .slide.blueprint:after{background:linear-gradient(0deg,#071627ef,#07162795 65%,#07162725)}
+}
+.story .btn{max-width:100%}
+.story .cover+.facts{margin-top:0}
+.grid.singleProject{grid-template-columns:minmax(0,1fr)}
+.card.blueprint .frame img{height:100%;width:100%;object-fit:cover}
+.about summary{letter-spacing:-.012em}
+.showcase .about article>small{letter-spacing:.14em}
+.showcase .about figure{overflow:hidden;border-radius:8px}
+.showcase .about figure img{object-position:50% 48%}
+.inner .tabs a,.portfolioFilters button{font-weight:700}
